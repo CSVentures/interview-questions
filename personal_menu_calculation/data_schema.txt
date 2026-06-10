@@ -1,0 +1,106 @@
+----------------------------------------------------------------
+SCHEMA
+----------------------------------------------------------------
+ 
+menu             (id, name)
+menu_category    (id, name)
+menu_item        (id, menu_id, food_id, menu_category_id, choice)   choice is 1 or 2
+food             (id, name)
+allergen         (id, name)
+food_allergen    (food_id, allergen_id)
+person           (id, name)
+person_allergen  (person_id, allergen_id)
+ 
+ 
+----------------------------------------------------------------
+menu
+----------------------------------------------------------------
+id   name
+--   -----------
+1    Lunch Menu
+2    Dinner Menu
+ 
+ 
+----------------------------------------------------------------
+menu_category   (categories are global / shared across menus)
+----------------------------------------------------------------
+id   name
+--   --------
+1    Starter
+2    Main
+3    Dessert
+ 
+ 
+----------------------------------------------------------------
+allergen
+----------------------------------------------------------------
+id   name
+--   -------
+1    Peanut
+2    Dairy
+3    Gluten
+4    Egg
+ 
+ 
+----------------------------------------------------------------
+food
+----------------------------------------------------------------
+id   name
+--   ----------------
+1    Garden Salad
+2    Peanut Noodles
+3    Cheese Pizza
+4    Grilled Chicken
+5    Chocolate Cake
+6    Ice Cream
+7    Beef Stew
+8    Fruit Salad
+ 
+ 
+----------------------------------------------------------------
+food_allergen   (foods 1, 4, 7, 8 have NO allergens)
+----------------------------------------------------------------
+food_id   allergen_id   (food -> allergen)
+-------   -----------   ----------------------------
+2         1             Peanut Noodles -> Peanut
+3         2             Cheese Pizza   -> Dairy
+3         3             Cheese Pizza   -> Gluten
+5         2             Chocolate Cake -> Dairy
+5         4             Chocolate Cake -> Egg
+5         3             Chocolate Cake -> Gluten
+6         2             Ice Cream      -> Dairy
+ 
+ 
+----------------------------------------------------------------
+person
+----------------------------------------------------------------
+id   name
+--   ------
+1    Alice
+2    Bob
+3    Carol
+ 
+ 
+----------------------------------------------------------------
+person_allergen   (Carol has NO allergens)
+----------------------------------------------------------------
+person_id   allergen_id   (person -> allergen)
+---------   -----------   --------------------
+1           1             Alice -> Peanut
+2           2             Bob   -> Dairy
+2           3             Bob   -> Gluten
+ 
+ 
+----------------------------------------------------------------
+menu_item   (one item per menu/category/choice)
+----------------------------------------------------------------
+id   menu_id   food_id   menu_category_id   choice   (menu / food / category / choice)
+--   -------   -------   ----------------   ------   -----------------------------------------------
+1    1         2         1                  1        Lunch  / Peanut Noodles  / Starter / 1
+2    1         1         1                  2        Lunch  / Garden Salad    / Starter / 2
+3    1         3         2                  1        Lunch  / Cheese Pizza    / Main    / 1
+4    1         4         2                  2        Lunch  / Grilled Chicken / Main    / 2
+5    1         5         3                  1        Lunch  / Chocolate Cake  / Dessert / 1
+6    1         6         3                  2        Lunch  / Ice Cream       / Dessert / 2
+7    2         7         2                  1        Dinner / Beef Stew       / Main    / 1
+8    2         8         2                  2        Dinner / Fruit Salad     / Main    / 2
